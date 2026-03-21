@@ -1,51 +1,164 @@
+:root {
+  --paper: #f5ead7;
+  --paper-deep: #ead5b5;
+  --ink: #1f2f3d;
+  --accent: #ef6c4d;
+  --accent-dark: #cc5236;
+  --mint: #8cb9a7;
+  --panel: #fffaf0;
+  --shadow: #1f2f3d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #f70909;
-  color: #222222;
+  min-height: 100vh;
+  font-family: "Gill Sans", "Trebuchet MS", sans-serif;
+  color: var(--ink);
   text-align: center;
+  background:
+    radial-gradient(circle at top left, rgba(239, 108, 77, 0.18), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(140, 185, 167, 0.2), transparent 28%),
+    linear-gradient(180deg, var(--paper) 0%, #f8f1e4 100%);
 }
 
 header {
-  background-color: #4a90e2;
-  color: white;
-  padding: 40px 20px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 72px 20px 26px;
+  position: relative;
+}
+
+header::after {
+  content: "";
+  display: block;
+  width: 110px;
+  height: 6px;
+  margin: 22px auto 0;
+  border-radius: 999px;
+  background-color: var(--accent);
+}
+
+h1,
+h2 {
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 7vw, 4.8rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+header p {
+  max-width: 640px;
+  margin: 16px auto 0;
+  font-size: 1.05rem;
+  line-height: 1.8;
 }
 
 main {
-  padding: 40px 20px;
+  padding: 18px 20px 42px;
 }
 
 .card {
-  max-width: 500px;
+  max-width: 580px;
   margin: 0 auto;
-  padding: 30px;
-  background-color: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 34px 28px;
+  background-color: var(--panel);
+  border: 3px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 12px 12px 0 var(--shadow);
+  position: relative;
+}
+
+.card::before {
+  content: "STUDY";
+  position: absolute;
+  top: -16px;
+  right: 24px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background-color: var(--mint);
+  color: white;
+  font-size: 0.78rem;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+}
+
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 2rem;
+  color: var(--ink);
+}
+
+.card p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.85;
 }
 
 button {
-  padding: 12px 20px;
-  border: none;
-  border-radius: 8px;
-  background-color: #4a90e2;
+  margin-top: 28px;
+  padding: 14px 24px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background-color: var(--accent);
   color: white;
-  font-size: 16px;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
   cursor: pointer;
+  box-shadow: 6px 6px 0 var(--shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
 button:hover {
-  background-color: #357abd;
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--shadow);
+  background-color: var(--accent-dark);
+}
+
+button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--shadow);
 }
 
 #message {
-  margin-top: 20px;
+  margin-top: 24px;
+  padding: 16px 18px;
+  border-left: 6px solid var(--mint);
+  border-radius: 16px;
+  background-color: #eef6f1;
   font-weight: bold;
 }
 
 footer {
-  margin-top: 40px;
-  padding: 20px;
-  background-color: #e8eef7;
+  padding: 10px 20px 34px;
+  color: rgba(31, 47, 61, 0.75);
+  font-size: 0.94rem;
+}
+
+@media (max-width: 640px) {
+  header {
+    padding-top: 52px;
+  }
+
+  .card {
+    padding: 30px 20px;
+    box-shadow: 8px 8px 0 var(--shadow);
+  }
+
+  .card::before {
+    right: 16px;
+  }
+
+  button {
+    width: 100%;
+  }
 }
