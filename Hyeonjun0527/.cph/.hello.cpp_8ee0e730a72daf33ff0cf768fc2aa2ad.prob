@@ -1,0 +1,1 @@
+{"name":"Local: hello","url":"/home/osuma/coding_stuffs/allergy-coding-test/Hyeonjun0527/hello.cpp","tests":[{"id":1773383528870,"input":"5","output":"알러지 8조"},{"id":1773384032239,"input":"4","output":"알러지 4조"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/osuma/coding_stuffs/allergy-coding-test/Hyeonjun0527/hello.cpp","group":"local","local":true}
